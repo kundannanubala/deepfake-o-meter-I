@@ -17,7 +17,7 @@ def create_transform(cropping):
 
 def create_model(weights, arc, cropping, device):
     # create model 
-    model = timm.create_model(arc, num_classes=1, pretrained=True, img_size=cropping)
+    model = timm.create_model(arc, num_classes=1, pretrained=False, img_size=cropping)
     model = model.to(device)
 
     # load weights

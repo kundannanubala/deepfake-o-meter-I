@@ -1,0 +1,39 @@
+{
+    "deepfake_detection": {
+        "task": "Synthetic Video Detection",
+        "analytic_name": "WaveRep-SyntheticVideoDetection",
+        "image_name": "wavrep_synthetic",
+        "modality": ["video"],
+        "analytic_description": "Deep learning based method for synthetic video detection using DINOv2 (WaveRep). The model analyzes video frames to estimate the probability that the input video is real versus AI-generated.",
+        "analysis_scope": "Video",
+        "paper_reference": "",
+        "code_reference": "",
+        "scope": {
+            "video": ["mp4", "mkv", "avi", "mov", "flv", "wmv"]
+        },
+        "scope_all": ["mp4", "mkv", "avi", "mov", "flv", "wmv"],
+        "result_description": "The probability that the input video is real",
+        "advanced_result": "",
+        "usage": "Example: $ docker run -it --gpus 1 -v /home/ubmdfl/Documents/Media/:/Media wavrep_synthetic python main.py --input_path /Media/new_pipelines/wavrep_synthetic/test.mp4 --output_path /Media/new_pipelines/wavrep_synthetic/",
+        "args": {
+            "input_path": "String type, video file path or folder path when using --d",
+            "output_path": "String type, output directory for result.json; the folder should be created before",
+            "info_path": "String type, path to method_info.json",
+            "device": "String type, set to cuda for GPU or cpu",
+            "checkpoint_path": "String type, path to model weights checkpoint",
+            "d": "Action true, use when input path is a folder",
+            "st": "Integer type, start index for video processing in a batch",
+            "en": "Integer type, end index for video processing in a batch",
+            "limit": "Integer type, limit the number of frames to process per video"
+        },
+        "input_size_limit_MB": {
+            "video": 50
+        },
+        "errors": {
+            "size": "Error: File size over limitation.",
+            "format": "Error: Format not match.",
+            "no_video": "Error: No supported video files found in the input path."
+        },
+        "timeout_in_sec": 6000
+    }
+}

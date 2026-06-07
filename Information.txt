@@ -1,0 +1,5 @@
+supported file: ["mp4","mkv","avi","mov","flv","wmv"]
+description: Deep learning based method for synthetic video detection using DINOv2 (WaveRep). The model analyzes video frames to estimate the probability that the input video is real versus AI-generated.
+scope: Input requires a video file. Supported formats include mp4, mkv, avi, mov, flv, and wmv. Videos should be less than 50 MB.
+reference: ""
+code_reference: ""
